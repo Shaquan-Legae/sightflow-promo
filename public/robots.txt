@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sightflow.co.za/sitemap.xml

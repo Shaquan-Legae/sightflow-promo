@@ -1,0 +1,12 @@
+{
+  "routes": [
+    { "path": "/", "title": "SightFlow home" },
+    { "path": "/how-it-works", "title": "How SightFlow works" },
+    { "path": "/roi", "title": "SightFlow ROI calculator" },
+    { "path": "/pricing", "title": "SightFlow pricing" },
+    { "path": "/book-demo", "title": "Book a SightFlow demo" },
+    { "path": "/privacy", "title": "SightFlow privacy policy" },
+    { "path": "/terms", "title": "SightFlow terms of service" },
+    { "path": "/cookies", "title": "SightFlow cookie notice" }
+  ]
+}
