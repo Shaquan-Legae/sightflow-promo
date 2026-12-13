@@ -5,6 +5,7 @@ import { CONFIG, hasBusinessPhone, waLink } from '../config'
 import { track } from '../lib/analytics'
 import { ConsentBanner } from './ConsentBanner'
 import { Footer } from './Footer'
+import { GenieScroll } from './GenieScroll'
 import { Header } from './Header'
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -18,5 +19,6 @@ export function Layout({ children }: { children: ReactNode }) {
     <Footer />
     {hasBusinessPhone && <a className="floating-wa button button--primary" href={waLink(CONFIG.site.phone)} onClick={() => track('whatsapp_click', { placement: 'floating' })}><MessageCircle size={20} strokeWidth={1.75} aria-hidden="true" />Chat on WhatsApp</a>}
     <ConsentBanner />
+    <GenieScroll />
   </>
 }
