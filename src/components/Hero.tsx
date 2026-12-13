@@ -1,3 +1,4 @@
+import { media } from '../lib/media'
 import { Play } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { CONFIG, hasDemoWhatsApp, waLink } from '../config'
@@ -5,6 +6,7 @@ import { track } from '../lib/analytics'
 import { formatRand, typicalRoiInputs } from '../lib/calculations'
 import { prefersReducedMotion } from '../lib/motion'
 import { RollingNumber } from './Numbers'
+import { HeroLight } from './HeroLight'
 import { Photo } from './Photo'
 import { DayRow, Status, type StatusKind } from './Practice'
 import { ButtonLink } from './Primitives'
@@ -15,7 +17,7 @@ type Entry = { name: string; note: string; status: StatusKind }
 const { averageVisitValue: visit, averageOutstandingBalance: balance } = typicalRoiInputs
 
 /** The same four lines of one morning, seen through each lens. A line without a time is a glasses collection. */
-const MORNING: { time?: string; one: Entry; two: Entry }[] = [
+const MORNING: { time?: string | undefined; one: Entry; two: Entry }[] = [
   { time: '09:00', one: { name: 'Thabo Molefe', note: 'Eye test', status: 'completed' }, two: { name: 'Thabo Molefe', note: 'Eye test', status: 'completed' } },
   { time: '10:15', one: { name: 'Lerato Mokoena', note: 'Did not arrive', status: 'no-show' }, two: { name: 'Lerato Mokoena', note: 'Confirmed by WhatsApp', status: 'completed' } },
   { time: '11:00', one: { name: 'Johan Botha', note: 'Did not arrive', status: 'no-show' }, two: { name: 'Amahle Dlamini', note: 'Took Johan’s old slot', status: 'completed' } },
@@ -36,19 +38,22 @@ function Swap({ lens, one, two }: { lens: Lens; one: ReactNode; two: ReactNode }
 }
 
 export function Hero({ onWatch }: { onWatch: () => void }) {
-  const [lens, setLens] = useState<Lens>(() => (prefersReducedMotion() ? 2 : 1))
+  const [lens, setLens] = useState<Lens>(1)
   const touched = useRef(false)
-  const panel = useRef<HTMLDivElement>(null)
+  const photo = useRef<HTMLDivElement>(null)
 
-  // Lens 2 drops in once, when the panel is on screen, unless the visitor has already chosen.
+  // Lens 2 drops in once, when the patient's eyes are on screen, unless the visitor has already chosen.
+  // It waits for the clinic light to finish rising, so the focus is the last and biggest change.
+  // Watching the photo (not the panel) keeps it in view on phones, where the panel sits below the photo.
   useEffect(() => {
-    const node = panel.current
-    if (!node || prefersReducedMotion()) return
+    const node = photo.current
+    if (prefersReducedMotion()) { setLens(2); return }
+    if (!node) return
     let timer = 0
     const observer = new IntersectionObserver(([entry]) => {
       window.clearTimeout(timer)
-      if (!entry.isIntersecting) return
-      timer = window.setTimeout(() => { observer.disconnect(); if (!touched.current) setLens(2) }, 1700)
+      if (!entry?.isIntersecting) return
+      timer = window.setTimeout(() => { observer.disconnect(); if (!touched.current) setLens(2) }, 2400)
     }, { threshold: 0.5 })
     observer.observe(node)
     return () => { observer.disconnect(); window.clearTimeout(timer) }
@@ -58,6 +63,7 @@ export function Hero({ onWatch }: { onWatch: () => void }) {
 
   return (
     <section className="hero" data-lens={lens}>
+      <HeroLight />
       <div className="hero__copy">
         <h1>Fill the empty chairs in your optometry practice</h1>
         <p className="lead">SightFlow answers your patients on WhatsApp, reminds them before the visit and brings them back when the next eye test is due. For a typical practice that is worth an estimated R600,000 a year.</p>
@@ -69,15 +75,15 @@ export function Hero({ onWatch }: { onWatch: () => void }) {
       </div>
 
       <div className="hero__stage">
-        <div className="hero__photo">
+        <div className="hero__photo" ref={photo}>
           <div className="hero__scene">
-            <img className="photo" src="/images/trial-frame-patient-blur.webp" alt="" width={720} height={1080} />
+            <img className="photo" src={media["trial-frame-patient-blur.webp"]} alt="" width={720} height={1080} />
             <Photo name="trial-frame-patient" className="hero__sharp hero__sharp--left" sizes="(max-width: 999px) 100vw, 56vw" priority />
             <Photo name="trial-frame-patient" className="hero__sharp hero__sharp--right" sizes="(max-width: 999px) 100vw, 56vw" priority decorative />
           </div>
         </div>
 
-        <div className="morning" ref={panel}>
+        <div className="morning">
           <div className="morning__head" role="radiogroup" aria-labelledby="lens-question">
             <div>
               <p id="lens-question">Which is better?</p>

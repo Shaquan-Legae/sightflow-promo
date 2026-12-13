@@ -18,7 +18,7 @@ const ROWS = [
   { letters: 'LOW', size: 10, gap: 18, y: 104 },
 ]
 
-export function LetterChart({ className = '' }: { className?: string }) {
+export function LetterChart({ className = '' }: { className?: string | undefined }) {
   return (
     <svg className={`letter-chart ${className}`} viewBox="0 0 70 114" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
       {ROWS.map(({ letters, size, gap, y }) => {

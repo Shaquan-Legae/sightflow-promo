@@ -25,7 +25,7 @@ export function VideoSlot({ playing, onPlay }: { playing: boolean; onPlay: () =>
     <div className="video">
       {embed
         ? <iframe title="SightFlow video" src={embed} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen onLoad={() => track('video_play')} />
-        : <video src={url} controls autoPlay playsInline ref={(node) => node?.focus({ preventScroll: true })} onPlay={(event) => { if (event.currentTarget.currentTime < 1) track('video_play') }} onError={() => setFailed(true)} />}
+        : <video src={url} preload="none" controls autoPlay playsInline ref={(node) => node?.focus({ preventScroll: true })} onPlay={(event) => { if (event.currentTarget.currentTime < 1) track('video_play') }} onError={() => setFailed(true)} />}
     </div>
   )
   return (

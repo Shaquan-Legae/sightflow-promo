@@ -10,6 +10,7 @@ export type TrackingFields = {
 }
 
 export type LeadPayload = TrackingFields & {
+  trap?: string
   name: string
   practice: string
   town: string
@@ -17,7 +18,7 @@ export type LeadPayload = TrackingFields & {
   patientsPerMonth: number
   phone: string
   email: string
-  slot?: string
+  slot?: string | undefined
 }
 
 export type RoiReportPayload = TrackingFields & {

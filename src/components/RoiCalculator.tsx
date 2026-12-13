@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearch } from '@tanstack/react-router'
 import { submitRoiReport } from '../lib/api'
 import { calculateRoi, formatRand, roiLines, typicalRoiInputs, type RoiInputs } from '../lib/calculations'
 import { getTrackingFields } from '../lib/tracking'
@@ -37,9 +37,9 @@ function MoneyField({ label, value, onChange }: { label: string; value: number; 
 }
 
 export function RoiCalculator() {
-  const [params] = useSearchParams()
+  const params = useSearch({ from: "/roi" })
   const [inputs, setInputs] = useState<RoiInputs>(() => {
-    const patients = Number(params.get('patients'))
+    const patients = Number(params.patients)
     return patients > 0 ? { ...typicalRoiInputs, patientsPerMonth: Math.min(patients, 2000) } : typicalRoiInputs
   })
   const [email, setEmail] = useState('')

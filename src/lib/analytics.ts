@@ -1,4 +1,5 @@
 import { CONFIG } from '../config'
+import { canTrack, readChoice } from './consent'
 
 type Queue = (...args: unknown[]) => void
 type Pixel = Queue & { callMethod?: Queue; queue: unknown[]; push: Queue; loaded: boolean; version: string }
@@ -23,7 +24,8 @@ function loadScript(src: string) {
 }
 
 /** Runs only after the visitor accepts analytics. Both stubs follow the vendors' own snippets: the tags read `arguments` objects, not arrays. */
-export function enableAnalytics() {
+export async function enableAnalytics() {
+  if (!(await canTrack("analytics"))) return
   const w = analyticsWindow()
   if (w._sightflowAnalyticsLoaded) return
   w._sightflowAnalyticsLoaded = true
@@ -36,7 +38,7 @@ export function enableAnalytics() {
     loadScript(`https://www.googletagmanager.com/gtag/js?id=${CONFIG.analytics.ga4}`)
   }
 
-  if (CONFIG.analytics.metaPixel && !w.fbq) {
+  if (CONFIG.analytics.metaPixel && await canTrack("advertising") && !w.fbq) {
     const fbq = function (...args: unknown[]) {
       if (fbq.callMethod) fbq.callMethod(...args)
       else fbq.queue.push(args)
@@ -56,6 +58,6 @@ export function enableAnalytics() {
 export function track(event: string, params: Record<string, unknown> = {}) {
   const w = analyticsWindow()
   if (!w._sightflowAnalyticsLoaded) return
-  w.gtag?.('event', event, params)
-  w.fbq?.('trackCustom', event, params)
+  if (readChoice("analytics") === "granted") w.gtag?.('event', event, params)
+  if (readChoice("advertising") === "granted") w.fbq?.('trackCustom', event, params)
 }

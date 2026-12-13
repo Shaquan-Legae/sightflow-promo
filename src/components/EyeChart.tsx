@@ -5,7 +5,7 @@ import { CountUp } from './Numbers'
 export type ChartLine = { key: string; label: string; working: string; value: number }
 
 /** Every amount is set so the area of the figure matches the money, like the lines on an eye chart. */
-export function EyeChart({ total, lines, countUp = false }: { total: ChartLine; lines: ChartLine[]; countUp?: boolean }) {
+export function EyeChart({ total, lines, countUp = false }: { total: ChartLine; lines: ChartLine[]; countUp?: boolean | undefined }) {
   return (
     <div className="eye-chart">
       <ol style={{ '--len': formatRand(total.value).length } as CSSProperties}>

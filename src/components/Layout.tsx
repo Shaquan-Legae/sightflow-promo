@@ -1,6 +1,6 @@
 import { MessageCircle } from 'lucide-react'
 import { useEffect, type ReactNode } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation } from '@tanstack/react-router'
 import { CONFIG, hasBusinessPhone, waLink } from '../config'
 import { track } from '../lib/analytics'
 import { ConsentBanner } from './ConsentBanner'

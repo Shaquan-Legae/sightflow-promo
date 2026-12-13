@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '@tanstack/react-router'
 import { CONFIG, hasBusinessPhone, phoneLink, waLink } from '../config'
 import { Brand } from './Brand'
 
@@ -28,6 +28,7 @@ export function Footer() {
             <a href={waLink(CONFIG.site.phone)}>Message us on WhatsApp</a>
           </div>}
         </div>
+        <button className="button button--text button--small" onClick={() => window.dispatchEvent(new Event("sightflow-cookie-settings"))}>Cookie settings</button>
         <p className="site-footer__end">© {new Date().getFullYear()} {CONFIG.site.company}</p>
       </div>
     </footer>

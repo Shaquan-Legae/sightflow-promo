@@ -15,7 +15,7 @@ export function CountUp({ value, format = whole }: NumberProps) {
     if (!node) return
     let frame = 0
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
+      if (!entry?.isIntersecting) return
       observer.disconnect()
       if (prefersReducedMotion()) { setProgress(1); return }
       const began = performance.now()

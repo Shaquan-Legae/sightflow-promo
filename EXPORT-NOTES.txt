@@ -1,0 +1,7 @@
+Sightflow source export
+
+Includes current source, configuration, tests, database schema and migrations, and CDN media pointers.
+
+Excluded: .env and credentials, Git history, installed dependencies, build output and internal Lovable metadata.
+
+Install dependencies with bun install. See package.json for available commands. Configure your own environment settings before running outside Lovable. Lovable Cloud data and submission records are not included.

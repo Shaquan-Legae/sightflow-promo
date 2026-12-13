@@ -1,13 +1,16 @@
 import { Check, ChevronDown } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '@tanstack/react-router'
 import { track } from '../lib/analytics'
 import { LetterChart } from './LetterChart'
 
 type Variant = 'primary' | 'outline' | 'light' | 'text'
 
-export function ButtonLink({ children, href = '/book-demo', variant = 'primary', onClick }: { children: ReactNode; href?: string; variant?: Variant; onClick?: () => void }) {
-  return <Link className={`button button--${variant}`} to={href} onClick={onClick}>{children}</Link>
+export function ButtonLink({ children, href = '/book-demo', variant = 'primary', onClick }: { children: ReactNode; href?: string | undefined; variant?: Variant; onClick?: () => void | undefined }) {
+  if (href.startsWith('#')) return <a className={`button button--${variant}`} href={href} onClick={onClick}>{children}</a>
+  const [path, query] = href.split('?')
+  const patients = new URLSearchParams(query).get('patients')
+  return <Link className={`button button--${variant}`} to={path ?? '/book-demo'} {...(patients ? { search: { patients: Number(patients) } } : {})} onClick={onClick}>{children}</Link>
 }
 
 export function CheckItem({ children }: { children: ReactNode }) {
@@ -32,7 +35,7 @@ export function SectionIntro({ title, children }: { title: string; children?: Re
 }
 
 /** Closes every page. The letter chart on the wall spells the product's name. */
-export function FinalCta({ title, children, placement, href = '/book-demo', secondary }: { title: string; children: ReactNode; placement: string; href?: string; secondary?: ReactNode }) {
+export function FinalCta({ title, children, placement, href = '/book-demo', secondary }: { title: string; children: ReactNode; placement: string; href?: string | undefined; secondary?: ReactNode }) {
   const book = () => track('book_demo_click', { placement })
   return (
     <section className="final-cta">

@@ -80,15 +80,15 @@ export function BookingStory() {
             <h3>{step.title}</h3>
             <p>{step.copy}</p>
             <div className="story__inline">
-              <p className="view__title">{VIEWS[index].title}</p>
-              {VIEWS[index].render(<BookingCard status={<Status kind={STATUSES[index]} />} />)}
+              <p className="view__title">{VIEWS[index]?.title}</p>
+              {VIEWS[index]?.render(<BookingCard status={<Status kind={STATUSES[index] ?? "pending"} />} />)}
             </div>
           </li>
         ))}
       </ol>
-      <div className="story__stage" ref={stage} aria-hidden="true">
+      <div className="story__stage" ref={stage}>
         {VIEWS.map((view, index) => (
-          <div className="view" key={view.title} data-view={index} data-on={active === index}>
+          <div className="view" key={view.title} data-view={index} data-on={active === index} aria-hidden={active !== index}>
             <p className="view__title">{view.title}</p>
             {view.render(<div className="booking-gap" />)}
           </div>

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-export function Range({ label, value, display = value, min, max, step = 1, onChange }: { label: string; value: number; display?: string | number; min: number; max: number; step?: number; onChange: (value: number) => void }) {
+export function Range({ label, value, display = value, min, max, step = 1, onChange }: { label: string; value: number; display?: string | undefined | number; min: number; max: number; step?: number | undefined; onChange: (value: number) => void }) {
   const part = (Math.min(Math.max(value, min), max) - min) / (max - min)
   return (
     <label className="range">

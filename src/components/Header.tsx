@@ -1,6 +1,6 @@
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, useLocation } from '@tanstack/react-router'
 import { CONFIG } from '../config'
 import { track } from '../lib/analytics'
 import { Brand } from './Brand'
@@ -29,7 +29,7 @@ export function Header() {
       <div className="container">
         <Brand />
         <nav id="site-nav" data-open={open} aria-label="Primary navigation">
-          {CONFIG.navigation.map((item) => <NavLink key={item.href} to={item.href}>{item.label}</NavLink>)}
+          {CONFIG.navigation.map((item) => <Link activeProps={{ "aria-current": "page" }} key={item.href} to={item.href}>{item.label}</Link>)}
           <Link className="button button--primary button--small" to="/book-demo" onClick={() => { setOpen(false); track('book_demo_click', { placement: 'header' }) }}>Book a demo</Link>
         </nav>
         <button className="menu-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-controls="site-nav" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
